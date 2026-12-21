@@ -24,3 +24,16 @@ def merge_blocks(blocks):
             result.append(block)
 
     return result
+
+def free_gaps(merged, day_start=480, day_end=1260):
+    free = day_start
+    gaps = []
+
+    for block in merged:
+        if free < min(block[0], day_end):
+            gaps.append([free, min(block[0], day_end)])
+        free = max(free, block[1])
+    if free < day_end:
+        gaps.append([free, day_end])
+    
+    return gaps

@@ -1,4 +1,4 @@
-from matcher.slots import time_to_minutes, minutes_to_time, merge_blocks
+from matcher.slots import time_to_minutes, minutes_to_time, merge_blocks, free_gaps
 
 def test_time_to_minutes():
     assert time_to_minutes("10:30") == 630
@@ -18,4 +18,13 @@ def test_merge_blocks():
     assert merge_blocks([[800, 900], [600, 700]]) == [[600, 700], [800, 900]]
     assert merge_blocks([[600, 660], [660, 720]]) == [[600, 720]]
     assert merge_blocks([[600, 800], [650, 700]]) == [[600, 800]]
-        
+
+def test_free_gaps():
+    assert free_gaps([]) == [[480, 1260]]
+    assert free_gaps([[600, 700]]) == [[480, 600], [700, 1260]]
+    assert free_gaps([[480, 600]]) == [[600, 1260]]
+    assert free_gaps([[420, 540]]) == [[540, 1260]]
+    assert free_gaps([[400, 1300]]) == []
+    assert free_gaps([[1300, 1400]]) == [[480, 1260]]
+    assert free_gaps([[360, 420]]) == [[480, 1260]]
+    assert free_gaps([[600, 1260], [1300, 1400]]) == [[480,600]]
