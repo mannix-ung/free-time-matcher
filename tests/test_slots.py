@@ -1,4 +1,4 @@
-from matcher.slots import time_to_minutes, minutes_to_time, merge_blocks, free_gaps
+from matcher.slots import time_to_minutes, minutes_to_time, merge_blocks, free_gaps, find_free_slots
 
 def test_time_to_minutes():
     assert time_to_minutes("10:30") == 630
@@ -28,3 +28,16 @@ def test_free_gaps():
     assert free_gaps([[1300, 1400]]) == [[480, 1260]]
     assert free_gaps([[360, 420]]) == [[480, 1260]]
     assert free_gaps([[600, 1260], [1300, 1400]]) == [[480,600]]
+
+def test_find_free_slots():
+    people = [
+        {"name": "A", "busy": [{"day": "Mon", "start": "09:00", "end": "11:00"}]},
+        {"name": "B", "busy": [
+            {"day": "Mon", "start": "10:00", "end": "12:00"},
+            {"day": "Tue", "start": "08:00", "end": "21:00"},
+        ]},
+    ]
+    result = find_free_slots(people)
+    assert result["Mon"] == [["08:00", "09:00"], ["12:00", "21:00"]]
+    assert result["Tue"] == []
+    assert result["Wed"] == [["08:00", "21:00"]]
