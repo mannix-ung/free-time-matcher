@@ -1,4 +1,4 @@
-from matcher.slots import time_to_minutes, minutes_to_time, merge_blocks, free_gaps, find_free_slots
+from matcher.slots import time_to_minutes, minutes_to_time, merge_blocks, free_gaps, find_free_slots, is_free
 
 def test_time_to_minutes():
     assert time_to_minutes("10:30") == 630
@@ -41,3 +41,7 @@ def test_find_free_slots():
     assert result["Mon"] == [["08:00", "09:00"], ["12:00", "21:00"]]
     assert result["Tue"] == []
     assert result["Wed"] == [["08:00", "21:00"]]
+
+def test_is_free():
+    assert is_free(870, [["14:30", "21:00"]]) == True
+    assert is_free(840, [["14:30", "21:00"]]) == False

@@ -54,3 +54,9 @@ def find_free_slots(people):
         result = [[minutes_to_time(start), minutes_to_time(end)] for start, end in gaps]
         results[day] = result
     return results
+
+def is_free(t, day_slots):
+    for start, end in day_slots:
+        if time_to_minutes(start) <= t and time_to_minutes(end) >= t +30:
+            return True
+    return False
